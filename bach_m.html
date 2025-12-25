@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국배치플라워협회 모바일</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Nanum Myeongjo', serif;
+            background-color: #fcfbf9;
+            color: #333;
+        }
+
+        /* 1. 상단 헤더 */
+        header {
+            background-color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #333;
+            letter-spacing: -0.5px;
+            font-family: 'Noto Sans KR', sans-serif; /* 배너는 고딕체 */
+        }
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .icon-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.65rem;
+            color: #555;
+            text-decoration: none;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* 2. 메인 빅배너 - 초록색 식물 배경 + 블러 처리 */
+        .main-banner-container {
+            position: relative;
+            overflow: hidden;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .banner-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            /* 싱그러운 초록색 식물 이미지 */
+            background: url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            filter: blur(4px) brightness(0.7); /* 블러 처리 및 텍스트를 위한 어둡게 조절 */
+            transform: scale(1.1); /* 블러시 외곽선 하얗게 변하는 현상 방지 */
+            z-index: 1;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            font-family: 'Noto Sans KR', sans-serif; /* 배너는 고딕체 */
+            padding: 0 20px;
+        }
+        
+        .banner-content p {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+        
+        .banner-content h2 {
+            font-size: 1.65rem;
+            line-height: 1.4;
+            margin: 0;
+            font-weight: 700;
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+            word-break: keep-all;
+        }
+
+        /* 3. 카드 형태 메인 메뉴 */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 15px;
+            padding: 20px;
+            margin-top: -35px; /* 배너와 살짝 겹치게 배치 */
+            position: relative;
+            z-index: 3;
+        }
+        .menu-card {
+            background-color: #fff;
+            padding: 22px 20px;
+            display: flex;
+            align-items: center;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            text-decoration: none;
+            color: #333;
+        }
+        
+        /* 아이콘 원형 배경 - 옅은 베이지 톤 */
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            background-color: #f5f0e6; 
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+        
+        /* 모던한 그레이톤 SVG 아이콘 */
+        .icon-circle svg {
+            width: 20px;
+            height: 20px;
+            stroke: #8a8478; 
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        
+        .menu-card span {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #4a453e;
+            font-family: 'Nanum Myeongjo', serif; /* 메뉴명은 다시 명조체 */
+        }
+
+        footer {
+            padding: 50px 20px;
+            font-size: 0.75rem;
+            color: #9a948a;
+            text-align: center;
+            line-height: 1.8;
+            background-color: #fcfbf9;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌿한국배치플라워협회</div>
+        <div class="header-icons">
+            <a href="#" class="icon-btn">
+                <span style="font-size: 1.2rem;"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg></span>
+                <span></span>
+            </a>
+            <a href="#" class="icon-btn">
+                <span style="font-size: 1.2rem; margin-bottom: 2px;">☰</span>
+                <span></span>
+            </a>
+        </div>
+    </header>
+
+    <div class="main-banner-container">
+        <div class="banner-bg"></div>
+        <div class="banner-content">
+            <p>40개국 이상에서 사용하고 있는 배치플라워</p>
+            <h2>마음의 평온을 위한<br>자연의 치유 에너지</h2>
+        </div>
+    </div>
+
+    <nav class="menu-grid">
+        <a href="#" class="menu-card">
+            <div class="icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path></svg>
+            </div>
+            <span>38가지 배치플라워</span>
+        </a>
+        <a href="#" class="menu-card">
+            <div class="icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </div>
+            <span>배치플라워 치유 사례</span>
+        </a>
+        <a href="#" class="menu-card">
+            <div class="icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <span>배치 전문 상담가 목록</span>
+        </a>
+    </nav>
+
+    <footer>
+        <p>🍃 <b>한국배치플라워협회</b></p>
+        BACH FLOWER ASSOCIATION KOREA<br>
+        자연의 에너지를 전합니다.
+    </footer>
+
+</body>
+</html>
